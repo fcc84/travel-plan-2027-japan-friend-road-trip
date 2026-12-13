@@ -248,6 +248,19 @@ footer p{margin:6px 0;max-width:90ch}
 .note{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--gin) 12%,var(--bg));border-left:4px solid var(--gin);font-size:15px}
 .note b{display:block;margin-bottom:4px;color:var(--gin)}
 .cargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
+
+.costwrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.costtbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.costtbl th,.costtbl td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.costtbl th:first-child,.costtbl td:first-child{text-align:left}
+.costtbl thead th{background:var(--card);font-size:13px;color:var(--mute);font-weight:800}
+.costtbl tbody tr:last-child td{border-bottom:0}
+.costtbl .tot td{font-weight:800;background:color-mix(in srgb,var(--sd) 8%,var(--bg))}
+.costtbl td:nth-child(2),.costtbl th:nth-child(2){text-align:left}
+.costtbl .cnote{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:2px;max-width:none}
+@media(max-width:600px){.costtbl{min-width:0;font-size:12px}.costtbl th,.costtbl td{padding:7px 4px}.costtbl td:not(:first-child),.costtbl th:not(:first-child){white-space:nowrap}.costtbl .cnote{font-size:11px}}
+
+.both .costtbl .zh{font-size:12px}
 </style>
 </head>
 <body class="both">
@@ -286,6 +299,7 @@ footer p{margin:6px 0;max-width:90ch}
 <a href="#gmap"><span class="en">Google Map</span><span class="zh" lang="zh-HK">Google 地圖</span></a>
 <a href="#route"><span class="en">Route info</span><span class="zh" lang="zh-HK">路線資料</span></a>
 <a href="#stays"><span class="en">Where to stay</span><span class="zh" lang="zh-HK">住宿建議</span></a>
+<a href="#cost"><span class="en">Cost split</span><span class="zh" lang="zh-HK">成本攤分</span></a>
 <a href="#drive"><span class="en">Winter driving</span><span class="zh" lang="zh-HK">冬季自駕須知</span></a>
 <a href="#before"><span class="en">Before you fly</span><span class="zh" lang="zh-HK">出發前準備</span></a>
 </nav>
@@ -406,6 +420,55 @@ footer p{margin:6px 0;max-width:90ch}
 <h3 style="margin-top:28px"><span class="en">Hire car quotes (4 adults, one-way)</span><span class="zh" lang="zh-HK">租車報價（4位大人、單程）</span></h3>
 <p class="legend"><span class="en">Pickup Sendai Airport 23 Feb 15:00 · return Narita Airport 28 Feb 18:00.</span><span class="zh" lang="zh-HK">取車：仙台機場 2月23日 15:00 · 還車：成田機場 2月28日 18:00。</span></p>
 <div class="cargrid" id="carList"></div>
+</div>
+</section>
+
+
+<section class="band alt" id="cost">
+<div class="wrap">
+<h2><span class="en">Car and expressway cost split</span><span class="zh" lang="zh-HK">租車同高速公路成本攤分</span></h2>
+<p class="legend"><span class="en">Example split of the two hire-car quotes plus estimated expressway tolls, divided by 4, 5 or 6 people — the same headcounts as the stay sheet. Ordinary car (Alphard class), ETC. Fuel, parking and the Ginzan shuttle are not included.</span><span class="zh" lang="zh-HK">將兩個租車報價，加上估算嘅高速公路路費，按 4、5、6 人攤分——同住宿表嘅人數一樣。普通車（Alphard 級）、用 ETC。未計油費、泊車同銀山接駁。</span></p>
+
+<h3><span class="en">Estimated expressway tolls by day</span><span class="zh" lang="zh-HK">逐日高速公路路費估算</span></h3>
+<div class="costwrap">
+<table class="costtbl">
+<thead><tr>
+<th><span class="en">Day</span><span class="zh" lang="zh-HK">日子</span></th>
+<th><span class="en">Leg</span><span class="zh" lang="zh-HK">路段</span></th>
+<th><span class="en">Toll</span><span class="zh" lang="zh-HK">路費</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span class="en">Tue 23 Feb</span><span class="zh" lang="zh-HK">2月23日（二）</span></td><td><span class="en">Sendai Airport → Sendai, local roads</span><span class="zh" lang="zh-HK">仙台機場 → 仙台，行一般道</span><span class="cnote"><span class="en">Expressway is optional, about ¥520–¥1,160 if used</span><span class="zh" lang="zh-HK">高速可唔行；如果行，大約 ¥520–¥1,160</span></span></td><td>¥0</td></tr>
+<tr><td><span class="en">Wed 24 Feb</span><span class="zh" lang="zh-HK">2月24日（三）</span></td><td><span class="en">Sendai ↔ Zao, round trip</span><span class="zh" lang="zh-HK">仙台 ↔ 藏王，來回</span><span class="cnote"><span class="en">Sendai-Miyagi IC ↔ Yamagata-Zao IC, ¥1,670 each way, weekday</span><span class="zh" lang="zh-HK">仙台宮城IC ↔ 山形藏王IC，單程 ¥1,670，平日</span></span></td><td>¥3,340</td></tr>
+<tr><td><span class="en">Thu 25 Feb</span><span class="zh" lang="zh-HK">2月25日（四）</span></td><td><span class="en">Sendai ↔ Ginzan approach, round trip</span><span class="zh" lang="zh-HK">仙台 ↔ 銀山附近，來回</span><span class="cnote"><span class="en">Sendai-Miyagi IC ↔ Obanazawa, ¥2,270 each way, weekday</span><span class="zh" lang="zh-HK">仙台宮城IC ↔ 尾花沢，單程 ¥2,270，平日</span></span></td><td>¥4,540</td></tr>
+<tr><td><span class="en">Fri 26 Feb</span><span class="zh" lang="zh-HK">2月26日（五）</span></td><td><span class="en">Sendai → Nikko</span><span class="zh" lang="zh-HK">仙台 → 日光</span><span class="cnote"><span class="en">Sendai-Miyagi IC → Nikko IC, Tohoku Expwy + Nikko-Utsunomiya Road, weekday</span><span class="zh" lang="zh-HK">仙台宮城IC → 日光IC，東北道＋日光宇都宮道路，平日</span></span></td><td>¥6,010</td></tr>
+<tr><td><span class="en">Sat 27 Feb</span><span class="zh" lang="zh-HK">2月27日（六）</span></td><td><span class="en">Kinugawa → central Tokyo</span><span class="zh" lang="zh-HK">鬼怒川 → 東京市區</span><span class="cnote"><span class="en">Imaichi IC → Ginza, weekend ETC holiday discount on the Tohoku Expwy</span><span class="zh" lang="zh-HK">今市IC → 銀座，週末 ETC 休日割引計入東北道</span></span></td><td>¥3,970</td></tr>
+<tr><td><span class="en">Sun 28 Feb</span><span class="zh" lang="zh-HK">2月28日（日）</span></td><td><span class="en">Central Tokyo → Narita</span><span class="zh" lang="zh-HK">東京市區 → 成田</span><span class="cnote"><span class="en">Kyobashi → Narita, cheaper ETC route about ¥2,210; another route about ¥2,550</span><span class="zh" lang="zh-HK">京橋 → 成田，較平 ETC 路線約 ¥2,210；另一條約 ¥2,550</span></span></td><td>¥2,210</td></tr>
+<tr class="tot"><td colspan="2"><span class="en">Estimated tolls total</span><span class="zh" lang="zh-HK">路費估算合計</span></td><td>¥20,070</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 style="margin-top:28px"><span class="en">Split by number of people</span><span class="zh" lang="zh-HK">按人數攤分</span></h3>
+<div class="costwrap">
+<table class="costtbl">
+<thead><tr>
+<th><span class="en">Item</span><span class="zh" lang="zh-HK">項目</span></th>
+<th><span class="en">Total</span><span class="zh" lang="zh-HK">合計</span></th>
+<th><span class="en">4 people</span><span class="zh" lang="zh-HK">4人</span></th>
+<th><span class="en">5 people</span><span class="zh" lang="zh-HK">5人</span></th>
+<th><span class="en">6 people</span><span class="zh" lang="zh-HK">6人</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span class="en">Toyota Rent a Car</span><span class="zh" lang="zh-HK">豐田租車</span><span class="cnote"><span class="en">Alphard HEV / Vellfire HEV</span><span class="zh" lang="zh-HK">Alphard HEV／Vellfire HEV</span></span></td><td>¥177,100</td><td>¥44,275</td><td>¥35,420</td><td>¥29,517</td></tr>
+<tr><td><span class="en">Nippon Rent-A-Car</span><span class="zh" lang="zh-HK">Nippon 租車</span><span class="cnote"><span class="en">Alphard or similar</span><span class="zh" lang="zh-HK">Alphard 或同等</span></span></td><td>¥195,700</td><td>¥48,925</td><td>¥39,140</td><td>¥32,617</td></tr>
+<tr><td><span class="en">Expressway tolls (estimate)</span><span class="zh" lang="zh-HK">高速公路路費（估算）</span></td><td>¥20,070</td><td>¥5,018</td><td>¥4,014</td><td>¥3,345</td></tr>
+<tr class="tot"><td><span class="en">Toyota + tolls</span><span class="zh" lang="zh-HK">豐田租車＋路費</span></td><td>¥197,170</td><td>¥49,293</td><td>¥39,434</td><td>¥32,862</td></tr>
+<tr class="tot"><td><span class="en">Nippon + tolls</span><span class="zh" lang="zh-HK">Nippon 租車＋路費</span></td><td>¥215,770</td><td>¥53,943</td><td>¥43,154</td><td>¥35,962</td></tr>
+</tbody>
+</table>
+</div>
+<p class="legend" style="margin-top:12px"><span class="en">Per-person amounts are rounded to the nearest yen. Tolls are estimates from NEXCO / Drive Plaza ordinary-car fares checked in December 2026, not a booking. Tokyo hotel is not chosen, so 27 and 28 Feb assume central Tokyo. The plan itself is 4 adults.</span><span class="zh" lang="zh-HK">每人金額四捨五入至日圓。路費係 2026年12月查到嘅 NEXCO／ドラぷら普通車收費估算，並非預約價。東京酒店未揀，所以 27、28 日假設東京市區。計劃本身係 4 位大人。</span></p>
 </div>
 </section>
 
